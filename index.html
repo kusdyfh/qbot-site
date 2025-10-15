@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+       @keyframes hero-glow {
+    0% { box-shadow: 0 0 10px rgba(109, 40, 217, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(109, 40, 217, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(109, 40, 217, 0.5); }
+}
+
+@keyframes special-offer-glow {
+    0% { 
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.6),
+                   0 0 30px rgba(34, 197, 94, 0.4),
+                   0 0 45px rgba(5, 150, 105, 0.3);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.8),
+                   0 0 45px rgba(34, 197, 94, 0.6),
+                   0 0 60px rgba(5, 150, 105, 0.4);
+        transform: scale(1.02);
+    }
+    100% { 
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.6),
+                   0 0 30px rgba(34, 197, 94, 0.4),
+                   0 0 45px rgba(5, 150, 105, 0.3);
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 1; }
+    80% { transform: scale(1.2); opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.hero-bg {
+    background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460);
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(109, 40, 217, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(109, 40, 217, 0.3);
+}
+
+.hero-button {
+    background: linear-gradient(45deg, #6d28d9, #4c1d95);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(109, 40, 217, 0.5);
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(109, 40, 217, 0.8);
+}
+
+.comic-text {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #6d28d9;
+}
+
+.hero-modal {
+    background: rgba(22, 33, 62, 0.95);
+    border: 2px solid #6d28d9;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(109, 40, 217, 0.6);
+}
+
+.hero-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #6d28d9;
+    border-radius: 12px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.hero-input:focus {
+    border-color: #4c1d95;
+    box-shadow: 0 0 10px rgba(76, 29, 149, 0.5);
+}
+
+.hero-shape {
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+.hero-glow {
+    animation: hero-glow 2s infinite;
+}
+
+/* Special Offer Button Styles */
+.special-offer-btn {
+    background: linear-gradient(45deg, #10b981, #34d399, #059669);
+    border: 2px solid #10b981;
+    animation: special-offer-glow 2s infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.special-offer-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #10b981, #34d399, #059669, #10b981);
+    z-index: -1;
+    animation: pulse-ring 2s infinite;
+    border-radius: 12px;
+}
+
+.badge-hot {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(45deg, #ff6b6b, #ffa726);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    animation: pulse 1.5s infinite;
+    z-index: 10;
+}
+
+.special-offer-text {
+    background: linear-gradient(45deg, #10b981, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+/* Live Activity Section Fixes */
+.activity-container {
+    min-height: 400px;
+    max-height: 500px;
+    overflow: hidden;
+}
+
+.trades-container {
+    height: 320px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.trades-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.trades-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.trades-container::-webkit-scrollbar-thumb {
+    background: rgba(109, 40, 217, 0.5);
+    border-radius: 3px;
+}
+
+.trades-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(109, 40, 217, 0.8);
+}
+
+.trade-item {
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+}
+
+.trade-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Live Chat Styles */
+.live-chat-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    z-index: 1000;
+}
+
+.chat-header {
+    background: linear-gradient(45deg, #6d28d9, #4c1d95);
+    border-radius: 15px 15px 0 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 12px;
+}
+
+.chat-header:hover {
+    transform: translateY(-2px);
+}
+
+.chat-body {
+    background: rgba(22, 33, 62, 0.95);
+    border: 2px solid #6d28d9;
+    border-radius: 0 0 15px 15px;
+    max-height: 400px;
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-input-container {
+    border-top: 1px solid #6d28d9;
+    padding: 10px;
+}
+
+.chat-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #6d28d9;
+    border-radius: 20px;
+    color: white;
+    padding: 8px 15px;
+    width: 100%;
+}
+
+.user-message {
+    background: rgba(109, 40, 217, 0.3);
+    margin-left: 20px;
+}
+
+.bot-message {
+    background: rgba(255, 255, 255, 0.1);
+    margin-right: 20px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #10B981;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+    </style>
+</head>
+<body class="hero-bg text-gray-100 min-h-screen font-poppins">
+<!-- Promo Banner for 2x Profits -->
+<div id="promo-banner" class="hidden bg-gradient-to-r from-green-500 to-emerald-600 text-white text-center py-4 px-6 text-xl font-bold comic-text shadow-lg animate-bounce">
+    🚀 SPECIAL OFFER: 10% DAILY RETURNS - 1 DAY TRADING AVAILABLE FOR 7 DAYS ONLY! 💸
+</div>
+
+    <!-- Header -->
+    <header class="bg-black/40 py-4 fixed w-full z-50 backdrop-blur-xl border-b-2 border-purple-500">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="hero-shape bg-purple-500 w-12 h-12 flex items-center justify-center">
+                    <i class="fas fa-bolt text-white text-2xl"></i>
+                </div>
+                <span class="text-2xl font-bold comic-text text-white">Qbot</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#starttrading" class="hover:text-purple-300 transition-all duration-300 comic-text">Start Trading</a>
+                <a href="#activity" class="hover:text-purple-300 transition-all duration-300 comic-text">Live Activity</a>
+                <a href="#contact" class="hover:text-purple-300 transition-all duration-300 comic-text">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20">
+         <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight comic-text" id="starttrading">
+               Next-Gen <span class="text-purple-500">Crypto Algorithms</span><br>
+                <span class="text-xl text-purple-300 mt-4">AI-Powered Market Prediction Engine</span>
+            </h1>
+            <button onclick="showTradeModal()" class="hero-button px-10 py-5 text-lg">
+                <i class="fas fa-bolt mr-2"></i>Launch Trader
+            </button>
+        </div>
+    </section>
+
+    <!-- Live Activity Section - FIXED -->
+    <section id="activity" class="container mx-auto mb-16 px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Live Trades - FIXED CONTAINER -->
+            <div class="hero-card p-6 activity-container">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold comic-text"><i class="fas fa-chart-line mr-2 text-purple-500"></i>Market Activity</h3>
+                    <span class="text-purple-500 text-sm"><i class="fas fa-satellite-dish animate-pulse mr-1 text-green-500"></i>Live Feed</span>
+                </div>
+                <div id="live-trades" class="trades-container space-y-3">
+                    <!-- Trading activities will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Recent Profits - FIXED CONTAINER -->
+            <div class="hero-card p-6 activity-container">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold comic-text"><i class="fas fa-wallet mr-2 text-purple-500"></i>Portfolio Growth</h3>
+                    <span class="text-sm text-purple-400">24h Performance</span>
+                </div>
+                <div id="recent-profits" class="trades-container space-y-3">
+                    <!-- Profit activities will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 comic-text text-white">Connect With Us</h2>
+                <p class="text-white max-w-2xl mx-auto">
+                    Our elite support team stands ready to optimize your trading experience 24/7
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Contact Information -->
+                <div class="hero-card p-8 text-center hover:bg-purple-500/10 transition-all duration-300">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-500/10 rounded-full mb-6 mx-auto">
+                        <i class="fas fa-map-marker-alt text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold comic-text mb-4">Global HQ</h3>
+                    <p class="text-purple-300">
+                        Quantum Towers<br>
+                        Singapore
+                    </p>
+                </div>
+
+                <!-- Email Information -->
+                <div class="hero-card p-8 text-center hover:bg-red-500/10 transition-all duration-300">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-500/10 rounded-full mb-6 mx-auto">
+                        <i class="fas fa-envelope text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold comic-text mb-4">Digital Dispatch</h3>
+                    <p class="text-purple-300">
+                        <a href="mailto:qoarty.site@tutamail.com" class="hover:text-purple-500 transition-colors">
+                            qoarty.site@tutamail.com
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Phone Information -->
+                <div class="hero-card p-8 text-center hover:bg-purple-500/10 transition-all duration-300">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-500/10 rounded-full mb-6 mx-auto">
+                        <i class="fas fa-phone-alt text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold comic-text mb-4">Direct Line</h3>
+                    <p class="text-purple-300">
+                        <a href="tel:+6561234567" class="hover:text-purple-500 transition-colors">
+                            +65 6123 4567
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="mt-16 text-center">
+                <h3 class="text-xl font-bold mb-6 comic-text text-white">Network Channels</h3>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-purple-500 hover:text-purple-500 transition-colors">
+                        <i class="fab fa-telegram-plane text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Modal -->
+    <div id="trade-modal" class="fixed inset-0 bg-black/90 hidden flex items-center justify-center p-4 z-50 backdrop-blur-xl">
+        <div class="hero-modal w-full max-w-lg p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold comic-text text-white">Trading Nexus</h2>
+                <button onclick="closeModal()" class="text-purple-400 hover:text-white text-2xl transition-colors">&times;</button>
+            </div>
+
+            <div id="modal-steps">
+                <!-- Step 1: Capital & Period -->
+                <div id="step-1" class="step active">
+                    <div class="mb-6">
+                        <label class="block mb-4 text-purple-300">Investment (USDT)</label>
+                        <div class="flex items-center space-x-4">
+                            <input type="range" id="capital" min="300" max="100000" step="100" 
+                                   class="w-full range-red" oninput="updateAmount(this.value)">
+                            <input type="number" id="amount-input" value="5000" class="w-32 hero-input px-3 py-2" onchange="updateSlider(this.value)">
+                        </div>
+                        <div class="text-sm text-purple-400 mt-2">
+                            Minimum: $300 • Maximum: $100,000
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block mb-4 text-white">Operation Duration</label>
+                        <div class="grid grid-cols-2 gap-4 relative">
+                            <!-- Special Offer Button - 1 Day -->
+                            <div class="relative">
+                                <button data-days="1" onclick="selectPeriod(1)" 
+                                    class="period-btn special-offer-btn w-full py-3 rounded-lg transition-all relative text-white font-bold">
+                                    <div class="badge-hot">HOT</div>
+                                    1 Day<br>
+                                    <span class="special-offer-text text-sm">10%/day</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Normal Buttons -->
+                            <button data-days="7" onclick="selectPeriod(7)" 
+                                class="period-btn bg-purple-500/10 hover:bg-purple-500/20 py-3 rounded-lg border-2 border-purple-500/30 transition-all text-purple-300">
+                                7 Days<br><span class="text-purple-400">3.1%/day</span>
+                            </button>
+                            <button data-days="15" onclick="selectPeriod(15)" 
+                                class="period-btn bg-purple-500/10 hover:bg-purple-500/20 py-3 rounded-lg border-2 border-purple-500/30 transition-all text-purple-300">
+                                15 Days<br><span class="text-purple-400">4.2%/day</span>
+                            </button>
+                            <button data-days="30" onclick="selectPeriod(30)" 
+                                class="period-btn bg-purple-500/10 hover:bg-purple-500/20 py-3 rounded-lg border-2 border-purple-500/30 transition-all text-purple-300">
+                                30 Days<br><span class="text-purple-400">5.5%/day</span>
+                            </button>
+                        </div>
+                        <div class="mt-3 p-3 bg-gradient-to-r from-green-500/20 to-emerald-600/20 rounded-lg border border-green-500/30">
+                            <div class="flex items-center justify-center space-x-2 text-green-400">
+                                <i class="fas fa-gift animate-pulse"></i>
+                                <span class="font-bold">SPECIAL OFFER: 10% Daily Returns for 1-Day Trading</span>
+                                <i class="fas fa-gift animate-pulse"></i>
+                            </div>
+                            <div class="text-center text-green-300 text-sm mt-1">
+                                Limited Time Only - Ends in <span id="countdown" class="font-bold">7 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 p-4 rounded-lg mb-6 border-2 border-purple-500/20">
+                        <div class="flex justify-between text-purple-400">
+                            <span>Projected Return:</span>
+                            <span id="projected-profit" class="font-bold">$0.00</span>
+                        </div>
+                        <div class="text-sm text-purple-400 mt-1">
+                            Principal + Returns after period completion
+                        </div>
+                    </div>
+
+                    <button onclick="nextStep(2)" class="w-full hero-button py-4 text-lg">
+                        Continue <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Step 2: User Details -->
+                <div id="step-2" class="step hidden">
+                    <div class="mb-6 space-y-4">
+                        <div>
+                            <label class="block mb-2 text-purple-300">Full Name</label>
+                            <input type="text" id="user-name" 
+                                   class="w-full hero-input px-3 py-2" required>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-purple-300">Email</label>
+                            <input type="email" id="user-email" 
+                                   class="w-full hero-input px-3 py-2" required>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-purple-300">USDT Wallet</label>
+                            <input type="text" id="user-wallet" 
+                                   class="w-full hero-input px-3 py-2" required>
+                        </div>
+                    </div> 
+
+                    <div class="flex gap-4">
+                        <button onclick="prevStep()" class="w-1/2 bg-purple-500/10 hover:bg-purple-500/20 py-3 rounded-lg border-2 border-purple-500/30 transition-all text-purple-300">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button id="continue-btn" onclick="showPayment()" 
+                                class="w-1/2 hero-button py-3 text-lg opacity-50 cursor-not-allowed"
+                                disabled>
+                            Confirm <i id="continue-icon" class="fas fa-lock ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div id="step-3" class="step hidden">
+                    <div class="text-center mb-6">
+                        <div class="mb-4" id="qrcode"></div>
+                        <div class="bg-purple-500/10 p-3 rounded-lg mb-4 border-2 border-purple-500/20">
+                            <code id="trc-address" class="break-all text-purple-300">TBToyprhFAXgSYmSFdGaBwnkgH9zetwNQv</code>
+                            <button onclick="copyAddress()" class="ml-2 text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm text-purple-300 mb-4">
+                            Transfer exactly <span id="payment-amount" class="font-bold text-green-400">$5,000</span> USDT (TRC20)
+                        </p>
+                        <button onclick="confirmPayment()" 
+                                class="w-full hero-button py-4 text-lg">
+                            <i class="fas fa-check-circle mr-2"></i>Payment Sent
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div id="step-4" class="step hidden text-center"> 
+                    <div class="hero-shape bg-purple-500 w-24 h-24 mx-auto flex items-center justify-center mb-6">
+                        <i class="fas fa-check text-white text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 comic-text text-purple-300">Bot Activating!</h3>
+                    <p class="text-green-400 font-bold mb-6">
+                        If payment confirmed, Trading will start immediately, and returns will be generated in real-time.
+                    </p>
+
+                    <button onclick="closeModal()" 
+                            class="w-full hero-button py-4 text-lg">
+                        Done! <i class="fas fa-check-circle ml-2 text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div class="live-chat-container">
+        <div class="chat-header p-4 flex justify-between items-center" onclick="toggleChat()">
+            <div class="flex items-center space-x-3">
+                <div class="online-dot"></div>
+                <span class="font-bold comic-text">Live Community Chat</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="text-sm bg-green-500 px-2 py-1 rounded-full" id="online-count">124</span>
+                <i class="fas fa-chevron-down text-sm transition-transform" id="chat-arrow"></i>
+            </div>
+        </div>
+        
+        <div class="chat-body hidden" id="chat-body">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be inserted here -->
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="flex space-x-2">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Type your message..." maxlength="100">
+                    <button onclick="sendMessage()" class="bg-purple-500 hover:bg-purple-600 px-4 py-2 rounded-full transition-colors text-white">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Special Offer Configuration
+    const SPECIAL_OFFER_START = new Date("2025-04-30");
+    const SPECIAL_OFFER_DAYS = 7;
+    const SPECIAL_RATE = 10.0; // 10% daily
+    const NORMAL_RATE = 2.3;   // Normal rate
+
+    // Check if special offer is active
+    function isSpecialOfferActive() {
+        const today = new Date();
+        const diffTime = today - SPECIAL_OFFER_START;
+        const diffDays = diffTime / (1000 * 60 * 60 * 24);
+        return diffDays <= SPECIAL_OFFER_DAYS;
+    }
+
+    // Update countdown timer
+    function updateCountdown() {
+        const today = new Date();
+        const endDate = new Date(SPECIAL_OFFER_START);
+        endDate.setDate(endDate.getDate() + SPECIAL_OFFER_DAYS);
+        
+        const diffTime = endDate - today;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        const countdownElement = document.getElementById('countdown');
+        if (countdownElement) {
+            if (diffDays > 0) {
+                countdownElement.textContent = `${diffDays} day${diffDays !== 1 ? 's' : ''}`;
+            } else {
+                countdownElement.textContent = 'Offer expired';
+            }
+        }
+    }
+
+    // Trading Modal Logic
+    let currentStep = 1;
+    let selectedPeriod = 0;
+    let dailyProfitRate = 0;
+    let investmentAmount = 5000;
+
+    const rates = {
+        1: SPECIAL_RATE, // Always 10% for 1 day
+        7: 3.1,
+        15: 4.2,
+        30: 5.5
+    };
+
+    // Initialize special offer
+    function initializeSpecialOffer() {
+        if (isSpecialOfferActive()) {
+            document.getElementById('promo-banner').classList.remove('hidden');
+            updateCountdown();
+            
+            // Start countdown timer
+            setInterval(updateCountdown, 60000); // Update every minute
+        } else {
+            // If offer expired, hide promotional elements
+            document.getElementById('promo-banner').classList.add('hidden');
+            const specialNotice = document.querySelector('.bg-gradient-to-r');
+            if (specialNotice) {
+                specialNotice.classList.add('hidden');
+            }
+        }
+    }
+
+    function showTradeModal() {
+        document.getElementById('trade-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('trade-modal').classList.add('hidden');
+        resetForm();
+    }
+
+    function updateAmount(value) {
+        investmentAmount = Math.min(100000, Math.max(300, value));
+        document.getElementById('amount-input').value = investmentAmount;
+        document.getElementById('capital').value = investmentAmount;
+        calculateProfit();
+    }
+
+    function updateSlider(value) {
+        updateAmount(parseInt(value) || 1000);
+    }
+
+    function selectPeriod(days) {
+        selectedPeriod = days;
+        dailyProfitRate = rates[days];
+
+        // Reset all buttons to default styling
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            if (!btn.classList.contains('special-offer-btn')) {
+                btn.classList.remove('bg-purple-600', 'text-white', 'border-purple-400');
+                btn.classList.add('bg-purple-500/10', 'text-purple-300', 'border-purple-500/30');
+            }
+        });
+
+        // Apply active styling to the clicked button
+        let selectedBtn = document.querySelector(`button[data-days="${days}"]`);
+        if (selectedBtn) {
+            if (selectedBtn.classList.contains('special-offer-btn')) {
+                // Special offer button already has its own styling
+                selectedBtn.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    selectedBtn.style.transform = 'scale(1)';
+                }, 300);
+            } else {
+                // Normal button styling
+                selectedBtn.classList.remove('bg-purple-500/10', 'text-purple-300', 'border-purple-500/30');
+                selectedBtn.classList.add('bg-purple-500', 'text-white', 'border-purple-400');
+            }
+        }
+
+        calculateProfit();
+    }
+
+    function calculateProfit() {
+        if(!selectedPeriod) return;
+        const dailyProfit = investmentAmount * (dailyProfitRate / 100);
+        const totalProfit = dailyProfit * selectedPeriod;
+        const totalReturn = investmentAmount + totalProfit;
+        document.getElementById('projected-profit').textContent = 
+            `$${totalReturn.toLocaleString('en-US', {maximumFractionDigits: 2})}`;
+    }
+
+    function nextStep(step) {
+        if(step === 2 && !selectedPeriod) return alert('Please select trading period');
+        document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`step-${step}`).classList.remove('hidden');
+        currentStep = step;
+    }
+
+    function prevStep() {
+        nextStep(currentStep - 1);
+    }
+
+    function showPayment() {
+        const name = document.getElementById('user-name').value.trim();
+        const email = document.getElementById('user-email').value.trim();
+        const wallet = document.getElementById('user-wallet').value.trim();
+        
+        if (!name || !email || !wallet) {
+            alert('Please fill all required fields');
+            return;
+        }
+
+        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email)) {
+            alert('Please enter a valid email address');
+            return;
+        }
+
+        if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(wallet)) {
+            alert('Please enter a valid TRC20 USDT address');
+            return;
+        }
+
+        document.getElementById('payment-amount').textContent = 
+            `$${investmentAmount.toLocaleString()}`;
+
+        nextStep(3);
+    }
+
+    function validateButton() {
+        const name = document.getElementById('user-name').value.trim();
+        const email = document.getElementById('user-email').value.trim();
+        const wallet = document.getElementById('user-wallet').value.trim();
+        const continueButton = document.getElementById('continue-btn');
+        const icon = document.getElementById('continue-icon');
+
+        const isValid = name && email && wallet &&
+            /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email) &&
+            /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(wallet);
+
+        if (isValid) {
+            continueButton.disabled = false;
+            continueButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            continueButton.classList.add('bg-purple-500', 'hover:bg-purple-700');
+            icon.classList.remove('fa-lock');
+            icon.classList.add('fa-arrow-right');
+            continueButton.onclick = showPayment;
+        } else {
+            continueButton.disabled = true;
+            continueButton.classList.add('opacity-50', 'cursor-not-allowed');
+            continueButton.classList.remove('bg-purple-500', 'hover:bg-purple-700');
+            icon.classList.add('fa-lock');
+            icon.classList.remove('fa-arrow-right');
+            continueButton.onclick = null;
+        }
+    }
+
+    // Attach event listeners
+    document.getElementById('user-name').addEventListener('input', validateButton);
+    document.getElementById('user-email').addEventListener('input', validateButton);
+    document.getElementById('user-wallet').addEventListener('input', validateButton);
+
+    function copyAddress() {
+        const address = document.getElementById('trc-address').textContent;
+        navigator.clipboard.writeText(address);
+        alert('TRC20 address copied to clipboard!');
+    }
+
+    function confirmPayment() {
+        if(!confirm('Confirm that you have sent the exact amount?\nThis cannot be undone.')) return;
+        nextStep(4);
+    }
+
+    function resetForm() {
+        currentStep = 1;
+        selectedPeriod = 0;
+        investmentAmount = 5000;
+        document.getElementById('amount-input').value = 5000;
+        document.getElementById('capital').value = 5000;
+        document.getElementById('projected-profit').textContent = '$0.00';
+        nextStep(1);
+    }
+
+    // Live Chat System
+    let isChatOpen = false;
+
+    // Chat messages and usernames
+    const predefinedMessages = [
+        "Just made $500 profit today! This bot is amazing! 🚀",
+        "How long does it take for withdrawals to process?",
+        "My first trade returned 12% in 24 hours! 🤯",
+        "Is the 10% daily offer real? Anyone tried it?",
+        "Withdrawal completed in 2 hours, great service!",
+        "Started with $1000, now at $1450 in 3 days!",
+        "Customer support is very responsive, 5 stars!",
+        "Any recommendations for best trading pairs?",
+        "Just upgraded to premium, excited to see results!",
+        "The AI predictions are scarily accurate!"
+    ];
+
+    const usernames = [
+        "CryptoKing", "BitcoinBull", "ETHtrader", "MoonLambo", "ToTheMoon", 
+        "CryptoWhale", "DigitalNomad", "BlockchainPro", "DeFiMaster", "NFTcollector"
+    ];
+
+    function toggleChat() {
+        const chatBody = document.getElementById('chat-body');
+        const chatArrow = document.getElementById('chat-arrow');
+        
+        isChatOpen = !isChatOpen;
+        
+        if (isChatOpen) {
+            chatBody.classList.remove('hidden');
+            chatArrow.classList.add('rotate-180');
+            if (document.getElementById('chat-messages').children.length === 0) {
+                generateInitialMessages();
+            }
+        } else {
+            chatBody.classList.add('hidden');
+            chatArrow.classList.remove('rotate-180');
+        }
+    }
+
+    function generateInitialMessages() {
+        // Add 10 initial messages
+        for (let i = 0; i < 10; i++) {
+            addRandomMessage();
+        }
+        // Start the message rotation
+        setInterval(addRandomMessage, 3000);
+    }
+
+    function addRandomMessage() {
+        const chatContainer = document.getElementById('chat-messages');
+        const username = usernames[Math.floor(Math.random() * usernames.length)];
+        const message = predefinedMessages[Math.floor(Math.random() * predefinedMessages.length)];
+        const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        const messageHTML = `
+            <div class="chat-message">
+                <div class="flex justify-between items-start mb-1">
+                    <span class="font-bold text-purple-300">${username}</span>
+                    <span class="text-xs text-gray-400">${timestamp}</span>
+                </div>
+                <div class="text-sm">${message}</div>
+            </div>
+        `;
+        
+        chatContainer.insertAdjacentHTML('beforeend', messageHTML);
+        
+        if (chatContainer.children.length > 10) {
+            chatContainer.removeChild(chatContainer.firstChild);
+        }
+        
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        document.getElementById('online-count').textContent = Math.floor(Math.random() * 50) + 100;
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const message = input.value.trim();
+        
+        if (message) {
+            const chatContainer = document.getElementById('chat-messages');
+            const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            const messageHTML = `
+                <div class="chat-message user-message">
+                    <div class="flex justify-between items-start mb-1">
+                        <span class="font-bold text-green-300">You</span>
+                        <span class="text-xs text-gray-400">${timestamp}</span>
+                    </div>
+                    <div class="text-sm">${message}</div>
+                </div>
+            `;
+            
+            chatContainer.insertAdjacentHTML('beforeend', messageHTML);
+            input.value = '';
+            
+            if (chatContainer.children.length > 10) {
+                chatContainer.removeChild(chatContainer.firstChild);
+            }
+            
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    }
+
+    // Enter key support for chat
+    document.getElementById('chat-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    // FIXED: Live Trades & Recent Profits Logic
+    const generateTrade = () => {
+        const pairs = ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'SOLUSDT', 'ADAUSDT', 'BNBUSDT'];
+        const pair = pairs[Math.floor(Math.random() * pairs.length)];
+        const percentage = (Math.random() * 10 + 5).toFixed(2);
+        const amount = (Math.random() * 50000 + 1000).toFixed(2);
+        const date = new Date().toLocaleTimeString();
+
+        return `
+            <div class="trade-item bg-slate-800/80 p-3 rounded-xl border-2 border-purple-400 backdrop-blur-lg">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-8 h-8 rounded-lg bg-purple-500 flex items-center justify-center">
+                            <i class="fas fa-robot text-white text-sm"></i>
+                        </span>
+                        <span class="font-bold text-purple-300">${pair}</span>
+                    </div>
+                    <span class="text-green-400 font-bold">+${percentage}%</span>
+                </div>
+                <div class="flex justify-between text-xs text-white">
+                    <span>$${Number(amount).toLocaleString()}</span>
+                    <span>${date}</span>
+                </div>
+            </div>
+        `;
+    };
+
+    const generateProfit = () => {
+        const names = ["John D.", "Sarah M.", "Mike T.", "Lisa R.", "Alex K."];
+        const name = names[Math.floor(Math.random() * names.length)];
+        const profit = (Math.random() * 2000 + 100).toFixed(2);
+        const percentage = (Math.random() * 20 + 5).toFixed(2);
+        const date = new Date().toLocaleTimeString();
+
+        return `
+            <div class="trade-item bg-slate-800/80 p-3 rounded-xl border-2 border-purple-400 backdrop-blur-lg">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-8 h-8 rounded-lg bg-purple-500 flex items-center justify-center">
+                            <i class="fas fa-user text-white text-sm"></i>
+                        </span>
+                        <span class="font-bold text-purple-300">${name}</span>
+                    </div>
+                    <span class="text-green-400 font-bold">+$${profit}</span>
+                </div>
+                <div class="flex justify-between text-xs text-white">
+                    <span>${percentage}% profit</span>
+                    <span>${date}</span>
+                </div>
+            </div>
+        `;
+    };
+
+    function updateActivities() {
+        const liveTradesContainer = document.getElementById('live-trades');
+        const recentProfitsContainer = document.getElementById('recent-profits');
+
+        // Add new items to the top
+        liveTradesContainer.insertAdjacentHTML('afterbegin', generateTrade());
+        recentProfitsContainer.insertAdjacentHTML('afterbegin', generateProfit());
+
+        // Remove oldest items if more than 5
+        if (liveTradesContainer.children.length > 5) {
+            liveTradesContainer.removeChild(liveTradesContainer.lastChild);
+        }
+        if (recentProfitsContainer.children.length > 5) {
+            recentProfitsContainer.removeChild(recentProfitsContainer.lastChild);
+        }
+    }
+
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeSpecialOffer();
+        
+        // Initialize with 3 trades/profits
+        for (let i = 0; i < 3; i++) {
+            updateActivities();
+        }
+        
+        // Update activities every 5 seconds
+        setInterval(updateActivities, 5000);
+        
+        // Initialize chat after a short delay
+        setTimeout(() => {
+            generateInitialMessages();
+        }, 2000);
+    });
+</script>
+</body>
+</html>
